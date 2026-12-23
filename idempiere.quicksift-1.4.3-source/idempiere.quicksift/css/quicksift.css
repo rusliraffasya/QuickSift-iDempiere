@@ -1,0 +1,62 @@
+/* ===== QuickSift for iDempiere: grid search row, Quick Find dialog and button icon =====
+   Uses Chromify theme variables when present, with neutral fallbacks otherwise. */
+
+/* Quick Find toolbar icon (font-icon mode) */
+.z-icon-QuickSift::before {
+  content: "" !important; display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h11M4 10.5h7M4 15h4'/%3E%3Ccircle cx='15.5' cy='15.5' r='4.2'/%3E%3Cpath d='M18.6 18.6L21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h11M4 10.5h7M4 15h4'/%3E%3Ccircle cx='15.5' cy='15.5' r='4.2'/%3E%3Cpath d='M18.6 18.6L21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Search row below the grid column headers */
+.qs-filter-row .z-auxheader, .qs-filter-cell {
+  background-color: var(--bg-muted, #f7f8fa) !important;
+  border-color: var(--border, #d9d9d9) !important;
+}
+.qs-filter-input.z-textbox {
+  background-color: var(--input-bg, #ffffff) !important;
+  border-color: var(--input-border, #c5c5c5) !important;
+  border-radius: var(--radius-sm, 4px);
+  color: var(--text, #333333);
+}
+.qs-filter-input.z-textbox:focus {
+  border-color: var(--primary, #0070f2) !important;
+  box-shadow: var(--focus-ring, 0 0 0 2px rgba(0,112,242,.25)) !important;
+}
+.qs-filter-input::placeholder { color: var(--text-muted, #8a8a8a); opacity: .7; }
+.qs-filter-clear, .qs-filter-clear .z-toolbarbutton-content { color: var(--text-muted, #8a8a8a) !important; }
+.qs-filter-clear:hover .z-toolbarbutton-content { color: var(--mandatory, #d01f1f) !important; }
+
+/* Quick Find dialog */
+.qs-qf .z-window-content { padding: 0 !important; }
+.qs-qf .z-window-header { font-weight: 600; }
+.qs-qf-search.z-textbox { border-color: var(--primary, #0070f2) !important; border-radius: var(--radius-sm, 4px); }
+.qs-qf-hint { color: var(--text-muted, #8396a8); font-size: 11px; }
+.qs-qf .btn-ok { margin-left: 6px; }
+
+/* Active-filter badge on the Quick Find button */
+.qs-quickfind-btn.qs-active { position: relative; }
+.qs-quickfind-btn.qs-active::after {
+  position: absolute; top: 1px; right: 1px; min-width: 14px; height: 14px; padding: 0 3px;
+  border-radius: 7px; box-sizing: border-box; pointer-events: none;
+  background-color: var(--primary, #0070f2); color: #ffffff;
+  font: bold 10px/14px Arial, sans-serif; text-align: center;
+}
+.qs-n1::after { content: "1"; } .qs-n2::after { content: "2"; } .qs-n3::after { content: "3"; }
+.qs-n4::after { content: "4"; } .qs-n5::after { content: "5"; } .qs-n6::after { content: "6"; }
+.qs-n7::after { content: "7"; } .qs-n8::after { content: "8"; } .qs-n9::after { content: "9+"; }
+
+/* Totals footer */
+.qs-foot .z-footer {
+  background-color: var(--bg-muted, #f7f8fa) !important;
+  box-shadow: inset 0 1px 0 var(--border, #d9d9d9);
+  color: var(--text, #333333);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.qs-foot .z-footer-content { text-align: right; }
+.qs-foot .qs-count .z-footer-content { text-align: left; font-weight: normal; color: var(--text-muted, #6b7280); }
+
+/* Right-click menu */
+.qs-menu .z-menuitem-text { color: var(--text, #333333); }

@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: QuickSift for iDempiere
+Bundle-Description: Per-column search row on window grids and a Quick Find toolbar button
+Bundle-SymbolicName: idempiere.quicksift;singleton:=true
+Bundle-Version: 1.4.3
+Bundle-Vendor: iDempiere Community
+Bundle-License: GPL-2.0
+Bundle-Activator: idempiere.quicksift.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Require-Bundle: org.adempiere.base,
+ org.adempiere.ui.zk
+Import-Package: org.osgi.framework,
+ org.zkoss.zk.ui,
+ org.zkoss.zk.ui.event,
+ org.zkoss.zk.ui.util,
+ org.zkoss.zul
+Service-Component: OSGI-INF/QuickFindAction.xml
+Bundle-ClassPath: .

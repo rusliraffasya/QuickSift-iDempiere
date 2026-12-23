@@ -49,12 +49,23 @@ A button (list + magnifier icon) at the end of every window toolbar. It opens a 
 - A single column also fills that column's box in the grid search row, so both stay in sync.
 - **Clear Filters** removes every filter of the tab.
 
-## Filter by selection (right-click)
-Right-click any grid cell:
+## Right-click menu (grid view)
+Switch to the grid view and right-click any data cell (rows that are not being edited):
 - **Filter by selection** - show only records with this exact value (dates, amounts and lookups use the stored value).
 - **Exclude selection** - hide records with this value.
+- **Filter this column...** - opens the Quick Find dialog with this column already chosen; just type the value.
+- **View detail** - only on a filled `_ID` column (Business Partner, Product, ...): opens the referenced record
+  in its own window, like the zoom of a lookup field. It is greyed out as "View detail (no access)" when the
+  role cannot see the record (client / org / table / record access) or has no access to its window.
+- **Copy value** - the cell value.
+- **Copy row** - header line + this row.
 - **Clear all filters**.
-The value goes into that column's search box, so you can still edit it.
+
+Copies are tab-separated, so they paste straight into Excel cells. Lookups are copied by name, dates in the
+user's date format, amounts without thousand separators. If the browser blocks the clipboard
+(for example plain http), a box opens with the text selected: press Ctrl+C.
+Filter values go into the column's search box, so you can still edit them.
+Right-clicking inside a text box keeps the browser menu (copy / paste).
 
 ## Saved filters (favorites)
 In the Quick Find dialog: **Save as** stores the active filters of the tab under a name; pick one under
@@ -79,7 +90,7 @@ Role access always applies.
 
 ## Install
 1. Open `http://SERVER:8080/osgi/system/console/bundles`.
-2. **Install/Update...**, tick **Start Bundle**, choose `idempiere.quicksift_1.2.0.jar`, **Install or Update**.
+2. **Install/Update...**, tick **Start Bundle**, choose `idempiere.quicksift_1.4.3.jar`, **Install or Update**.
 3. Check that the bundle is **Active**, run **Cache Reset** (or restart), then log in again.
 
 The plugin creates the toolbar button (Toolbar Button window, name `QuickFind`) and its tooltip message
@@ -98,6 +109,16 @@ QuickSift takes over its Quick Find button record.
 
 Turn the Quick Find button off by deactivating the `QuickFind` record in the **Toolbar Button** window
 (or restrict it per role in Role > Toolbar Access). Changes show after Cache Reset or a new login.
+
+## Changes
+- 1.4.3: quick search bar above the grid headers removed (Quick Find covers it).
+- 1.4.2: "Copy column" removed from the right-click menu.
+- 1.4.1: "Copy all rows" removed from the right-click menu.
+- 1.4.0: quick search bar on header tabs; Copy value / row / column (with header);
+  role check before "View detail".
+- 1.3.0: right-click menu gets "Filter this column..." and "View detail".
+- 1.2.1: right-click menu reworked (one page-level listener, cells are no longer changed); lighter totals footer.
+- 1.2.0: AX query syntax with period keywords, filter by selection, favorites, active-filter badge, totals, shortcuts.
 
 ## How it works
 A standard OSGi bundle (hot-deployable, no fragment, no core changes). A ZK `UiLifeCycle` listener adds the
